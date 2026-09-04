@@ -1,0 +1,130 @@
+"""Config flow for the SolarEdge to PVOutput integration."""
+from __future__ import annotations
+
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
+from homeassistant.core import callback
+from homeassistant.helpers import selector
+
+from .const import (
+    CONF_API_KEY,
+    CONF_DRY_RUN,
+    CONF_ENTITY_ENERGY_TOTAL,
+    CONF_ENTITY_POWER,
+    CONF_ENTITY_STATUS,
+    CONF_ENTITY_TEMPERATURE,
+    CONF_ENTITY_VOLTAGE,
+    CONF_INCLUDE_TEMPERATURE,
+    CONF_INCLUDE_VOLTAGE,
+    CONF_INTERVAL,
+    CONF_SKIP_STATUSES,
+    CONF_SYSTEM_ID,
+    DEFAULT_DRY_RUN,
+    DEFAULT_INCLUDE_TEMPERATURE,
+    DEFAULT_INCLUDE_VOLTAGE,
+    DEFAULT_INTERVAL,
+    DEFAULT_SKIP_STATUSES,
+    DOMAIN,
+    MIN_INTERVAL,
+)
+
+
+def _entity_selector(domain: str = "sensor") -> selector.EntitySelector:
+    return selector.EntitySelector(selector.EntitySelectorConfig(domain=domain))
+
+
+class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Handle a config flow: pick source entities, then PVOutput credentials."""
+
+    VERSION = 1
+
+    def __init__(self) -> None:
+        self._data: dict[str, Any] = {}
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None):
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            self._data.update(user_input)
+            return await self.async_step_pvoutput()
+
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_ENTITY_ENERGY_TOTAL): _entity_selector(),
+                vol.Optional(CONF_ENTITY_POWER): _entity_selector(),
+                vol.Optional(CONF_ENTITY_TEMPERATURE): _entity_selector(),
+                vol.Optional(CONF_ENTITY_VOLTAGE): _entity_selector(),
+                vol.Optional(CONF_ENTITY_STATUS): _entity_selector(),
+            }
+        )
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+
+    async def async_step_pvoutput(self, user_input: dict[str, Any] | None = None):
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            self._data.update(user_input)
+            await self.async_set_unique_id(f"{DOMAIN}_{self._data[CONF_SYSTEM_ID]}")
+            self._abort_if_unique_id_configured()
+            return self.async_create_entry(
+                title=f"PVOutput {self._data[CONF_SYSTEM_ID]}",
+                data=self._data,
+                options={
+                    CONF_INTERVAL: DEFAULT_INTERVAL,
+                    CONF_INCLUDE_TEMPERATURE: DEFAULT_INCLUDE_TEMPERATURE,
+                    CONF_INCLUDE_VOLTAGE: DEFAULT_INCLUDE_VOLTAGE,
+                    CONF_SKIP_STATUSES: DEFAULT_SKIP_STATUSES,
+                    CONF_DRY_RUN: DEFAULT_DRY_RUN,
+                },
+            )
+
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_API_KEY): str,
+                vol.Required(CONF_SYSTEM_ID): str,
+            }
+        )
+        return self.async_show_form(step_id="pvoutput", data_schema=schema, errors=errors)
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        return SolarEdge2PVOutputOptionsFlow()
+
+
+class SolarEdge2PVOutputOptionsFlow(OptionsFlow):
+    """Options: interval, which optional values to include, skip statuses, dry run."""
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None):
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+
+        options = self.config_entry.options
+        schema = vol.Schema(
+            {
+                vol.Required(
+                    CONF_INTERVAL, default=options.get(CONF_INTERVAL, DEFAULT_INTERVAL)
+                ): selector.NumberSelector(
+                    selector.NumberSelectorConfig(
+                        min=MIN_INTERVAL, max=3600, step=10, mode=selector.NumberSelectorMode.BOX
+                    )
+                ),
+                vol.Required(
+                    CONF_INCLUDE_TEMPERATURE,
+                    default=options.get(CONF_INCLUDE_TEMPERATURE, DEFAULT_INCLUDE_TEMPERATURE),
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_INCLUDE_VOLTAGE,
+                    default=options.get(CONF_INCLUDE_VOLTAGE, DEFAULT_INCLUDE_VOLTAGE),
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_SKIP_STATUSES,
+                    default=options.get(CONF_SKIP_STATUSES, DEFAULT_SKIP_STATUSES),
+                ): str,
+                vol.Required(
+                    CONF_DRY_RUN, default=options.get(CONF_DRY_RUN, DEFAULT_DRY_RUN)
+                ): selector.BooleanSelector(),
+            }
+        )
+        return self.async_show_form(step_id="init", data_schema=schema)

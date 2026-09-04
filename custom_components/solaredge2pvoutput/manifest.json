@@ -1,0 +1,12 @@
+{
+  "domain": "solaredge2pvoutput",
+  "name": "SolarEdge to PVOutput",
+  "codeowners": ["@Twiederh"],
+  "config_flow": true,
+  "documentation": "https://github.com/Twiederh/ha-solaredge2pvoutput",
+  "issue_tracker": "https://github.com/Twiederh/ha-solaredge2pvoutput/issues",
+  "iot_class": "cloud_polling",
+  "integration_type": "service",
+  "requirements": [],
+  "version": "1.0.0"
+}

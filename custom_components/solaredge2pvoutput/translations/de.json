@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Quell-Entities auswählen",
+        "description": "Wähle die bestehenden Home-Assistant-Entities aus, aus denen die Wechselrichter-Werte gelesen werden sollen (z.B. aus deiner SolarEdge-Modbus-Integration). Nur die Energie-Entity ist erforderlich.",
+        "data": {
+          "entity_energy_total": "Zaehlerstand-Entity (Lifetime-Energie, erforderlich)",
+          "entity_power": "Aktuelle Wechselstrom-Leistung",
+          "entity_temperature": "Wechselrichter-Temperatur",
+          "entity_voltage": "Netzspannung",
+          "entity_status": "Wechselrichter-Status"
+        }
+      },
+      "pvoutput": {
+        "title": "PVOutput-Account",
+        "description": "Erstelle einen Account auf pvoutput.org, registriere deine Anlage und generiere einen API-Key unter Settings → API Settings.",
+        "data": {
+          "api_key": "API-Key",
+          "system_id": "System-ID"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dieses PVOutput-System ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SolarEdge to PVOutput - Optionen",
+        "data": {
+          "interval_seconds": "Upload-Intervall (Sekunden)",
+          "include_temperature": "Temperatur mit übertragen",
+          "include_voltage": "Netzspannung mit übertragen",
+          "skip_statuses": "Kein Upload bei diesen Status (komma-getrennt)",
+          "dry_run": "Dry Run (nur loggen, nicht hochladen)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "upload_status": {
+        "name": "PVOutput Upload-Status",
+        "state": {
+          "ok": "Hochgeladen",
+          "skipped": "Übersprungen",
+          "dry_run": "Dry Run"
+        }
+      }
+    }
+  }
+}
