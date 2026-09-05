@@ -20,6 +20,7 @@ from .const import (
     CONF_INCLUDE_TEMPERATURE,
     CONF_INCLUDE_VOLTAGE,
     CONF_INTERVAL,
+    CONF_NAME,
     CONF_SKIP_STATUSES,
     CONF_SYSTEM_ID,
     DEFAULT_DRY_RUN,
@@ -37,7 +38,12 @@ def _entity_selector(domain: str = "sensor") -> selector.EntitySelector:
 
 
 class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle a config flow: pick source entities, then PVOutput credentials."""
+    """Handle a config flow: pick source entities, then PVOutput credentials.
+
+    Can be run multiple times (Settings -> Devices & Services -> Add
+    Integration -> "SolarEdge to PVOutput" again) to map several inverters,
+    each with its own set of entities, 1:1 to their own PVOutput System ID.
+    """
 
     VERSION = 1
 
@@ -67,8 +73,9 @@ class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
             self._data.update(user_input)
             await self.async_set_unique_id(f"{DOMAIN}_{self._data[CONF_SYSTEM_ID]}")
             self._abort_if_unique_id_configured()
+            title = self._data.get(CONF_NAME) or f"PVOutput {self._data[CONF_SYSTEM_ID]}"
             return self.async_create_entry(
-                title=f"PVOutput {self._data[CONF_SYSTEM_ID]}",
+                title=title,
                 data=self._data,
                 options={
                     CONF_INTERVAL: DEFAULT_INTERVAL,
@@ -81,6 +88,7 @@ class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
+                vol.Optional(CONF_NAME): str,
                 vol.Required(CONF_API_KEY): str,
                 vol.Required(CONF_SYSTEM_ID): str,
             }

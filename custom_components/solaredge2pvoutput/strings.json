@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Select source entities",
-        "description": "Pick the existing Home Assistant entities to read the inverter values from (e.g. from your SolarEdge Modbus integration). Only the energy entity is required.",
+        "description": "Pick the existing Home Assistant entities to read the inverter values from (e.g. from your SolarEdge Modbus integration). Only the energy entity is required. To add another inverter later, run \"Add Integration\" again with a different set of entities and PVOutput System ID.",
         "data": {
           "entity_energy_total": "Lifetime energy entity (required)",
           "entity_power": "Current AC power entity",
@@ -16,13 +16,14 @@
         "title": "PVOutput account",
         "description": "Create an account at pvoutput.org, register your system, then generate an API key under Settings → API Settings.",
         "data": {
+          "name": "Name (optional, e.g. \"Roof South\")",
           "api_key": "API key",
           "system_id": "System ID"
         }
       }
     },
     "abort": {
-      "already_configured": "This PVOutput system is already configured."
+      "already_configured": "This PVOutput System ID is already configured."
     }
   },
   "options": {

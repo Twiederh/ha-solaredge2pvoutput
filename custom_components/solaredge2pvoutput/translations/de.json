@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Quell-Entities auswählen",
-        "description": "Wähle die bestehenden Home-Assistant-Entities aus, aus denen die Wechselrichter-Werte gelesen werden sollen (z.B. aus deiner SolarEdge-Modbus-Integration). Nur die Energie-Entity ist erforderlich.",
+        "description": "Wähle die bestehenden Home-Assistant-Entities aus, aus denen die Wechselrichter-Werte gelesen werden sollen (z.B. aus deiner SolarEdge-Modbus-Integration). Nur die Energie-Entity ist erforderlich. Um einen weiteren Wechselrichter hinzuzufügen, führe \"Integration hinzufügen\" später erneut mit anderen Entities und einer anderen PVOutput-System-ID aus.",
         "data": {
           "entity_energy_total": "Zaehlerstand-Entity (Lifetime-Energie, erforderlich)",
           "entity_power": "Aktuelle Wechselstrom-Leistung",
@@ -16,13 +16,14 @@
         "title": "PVOutput-Account",
         "description": "Erstelle einen Account auf pvoutput.org, registriere deine Anlage und generiere einen API-Key unter Settings → API Settings.",
         "data": {
+          "name": "Name (optional, z.B. \"Dach Süd\")",
           "api_key": "API-Key",
           "system_id": "System-ID"
         }
       }
     },
     "abort": {
-      "already_configured": "Dieses PVOutput-System ist bereits konfiguriert."
+      "already_configured": "Diese PVOutput-System-ID ist bereits konfiguriert."
     }
   },
   "options": {

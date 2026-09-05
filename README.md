@@ -51,12 +51,33 @@ Settings → Devices & Services → **Add Integration** → search for
    sensor, ...). Units are auto-detected from each entity's
    `unit_of_measurement` and converted as needed (kW → W, kWh → Wh,
    °F → °C).
-2. **PVOutput account**: enter your API key and System ID (see below).
+2. **PVOutput account**: enter an optional name (e.g. "Roof South"), your
+   API key and System ID (see below).
 
 After setup, a diagnostic sensor **"PVOutput upload status"** is created,
 showing the outcome of the most recent upload cycle (`Uploaded`,
 `Skipped`, or `Dry run`) with attributes for the last status label,
 power, energy and timestamp.
+
+### Multiple inverters / PV systems
+
+You can add this integration multiple times - once per inverter. Each
+instance has its own, completely independent set of source entities,
+PVOutput API key/System ID, options and "upload status" sensor, so
+several inverters map 1:1 to several PVOutput systems:
+
+1. Settings → Devices & Services → **Add Integration** → "SolarEdge to
+   PVOutput" again.
+2. Pick the entities belonging to the *other* inverter (e.g. from a
+   second SolarEdge Modbus integration entry, or differently-named
+   entities if you have multiple inverters on one Modbus connection).
+3. Enter a distinguishing name (recommended once you have more than one,
+   e.g. "Roof South" / "Roof North" / "Flat Roof") plus that inverter's
+   own PVOutput API key and System ID.
+
+Adding the same System ID a second time is rejected ("already
+   configured") - each PVOutput system can only be linked to one set of
+entities within this integration.
 
 ### Get a PVOutput API key
 

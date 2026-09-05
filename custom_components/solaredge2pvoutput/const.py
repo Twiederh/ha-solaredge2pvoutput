@@ -3,6 +3,7 @@
 DOMAIN = "solaredge2pvoutput"
 
 # --- config entry data (set once during setup) ---
+CONF_NAME = "name"
 CONF_ENTITY_POWER = "entity_power"
 CONF_ENTITY_ENERGY_TOTAL = "entity_energy_total"
 CONF_ENTITY_TEMPERATURE = "entity_temperature"
