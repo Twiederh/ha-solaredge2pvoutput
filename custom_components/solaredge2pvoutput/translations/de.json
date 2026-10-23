@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Quell-Entities auswählen",
-        "description": "Wähle die bestehenden Home-Assistant-Entities aus, aus denen die Wechselrichter-Werte gelesen werden sollen (z.B. aus deiner SolarEdge-Modbus-Integration). Nur die Energie-Entity ist erforderlich. Um einen weiteren Wechselrichter hinzuzufügen, führe \"Integration hinzufügen\" später erneut mit anderen Entities und einer anderen PVOutput-System-ID aus.",
+        "description": "Wähle die bestehenden Home-Assistant-Entities aus, aus denen die Wechselrichter-Werte gelesen werden sollen (z.B. aus deiner SolarEdge-Modbus-Integration). Nur die Energie-Entity ist erforderlich. Um einen weiteren Wechselrichter hinzuzufügen, führe \"Integration hinzufügen\" erneut mit anderen Entities und einer anderen PVOutput-System-ID aus. Um bei diesem hier später eine Entity hinzuzufügen, zu ändern oder zu entfernen (z.B. Spannung ergänzen), nutze stattdessen \"Neu konfigurieren\".",
         "data": {
           "entity_energy_total": "Zaehlerstand-Entity (Lifetime-Energie, erforderlich)",
           "entity_power": "Aktuelle Wechselstrom-Leistung",
@@ -23,7 +23,8 @@
       }
     },
     "abort": {
-      "already_configured": "Diese PVOutput-System-ID ist bereits konfiguriert."
+      "already_configured": "Diese PVOutput-System-ID ist bereits konfiguriert.",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich."
     }
   },
   "options": {

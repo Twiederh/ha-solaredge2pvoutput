@@ -59,6 +59,23 @@ showing the outcome of the most recent upload cycle (`Uploaded`,
 `Skipped`, or `Dry run`) with attributes for the last status label,
 power, energy and timestamp.
 
+### Editing entities later (e.g. adding voltage)
+
+To add, change or remove an entity on an already-configured inverter -
+for example adding a voltage entity you didn't set up initially - don't
+delete and re-add the integration. Instead:
+
+Settings → Devices & Services → SolarEdge to PVOutput → the specific
+entry → 3-dot menu → **Reconfigure**.
+
+This re-opens the same two setup steps, pre-filled with the current
+entities and PVOutput credentials. Fill in (or clear) whichever entity
+fields you want to change and continue through to the end; the
+integration reloads automatically with the new values, no restart and no
+new device/entities are created. Name, API key and System ID can be
+edited the same way (changing the System ID re-checks it isn't already
+used by another entry).
+
 ### Multiple inverters / PV systems
 
 You can add this integration multiple times - once per inverter. Each
