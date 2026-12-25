@@ -37,6 +37,8 @@ def status_label_from_state(raw_state: str) -> str:
     by the underlying integration (SolarEdge Modbus, SolarEdge cloud, ...).
     """
     stripped = raw_state.strip()
-    if stripped.lstrip("-").isdigit():
-        return INVERTER_STATUS_LABELS.get(int(stripped), f"unknown ({stripped})")
-    return stripped
+    try:
+        code = float(stripped)  # some template/Modbus sensors report "4.0"
+    except ValueError:
+        return stripped
+    return INVERTER_STATUS_LABELS.get(code, f"unknown ({stripped})")

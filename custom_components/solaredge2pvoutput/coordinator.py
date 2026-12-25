@@ -148,7 +148,7 @@ class SolarEdge2PVOutputCoordinator(DataUpdateCoordinator[dict]):
         }
         if power_w is not None:
             payload["v2"] = str(int(round(power_w)))
-        if temperature_c:
+        if temperature_c is not None:
             payload["v5"] = str(round(temperature_c, 1))
         if voltage_v:
             payload["v6"] = str(round(voltage_v, 1))

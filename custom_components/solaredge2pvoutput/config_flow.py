@@ -102,7 +102,7 @@ class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
         if user_input is not None:
-            self._data.update(user_input)
+            self._data.update({CONF_NAME: user_input.get(CONF_NAME), **user_input})
             title = self._data.get(CONF_NAME) or f"PVOutput {self._data[CONF_SYSTEM_ID]}"
 
             await self.async_set_unique_id(f"{DOMAIN}_{self._data[CONF_SYSTEM_ID]}")
@@ -116,9 +116,14 @@ class SolarEdge2PVOutputConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured()
 
             if reconfigure_entry is not None:
-                return self.async_update_reload_and_abort(
-                    reconfigure_entry, title=title, data=self._data
+                # The entry's update listener (see __init__.py) reloads it.
+                # async_update_reload_and_abort would reload a second time
+                # and is refused for entries with a listener from Home
+                # Assistant 2026.12 on.
+                self.hass.config_entries.async_update_entry(
+                    reconfigure_entry, unique_id=self.unique_id, title=title, data=self._data
                 )
+                return self.async_abort(reason="reconfigure_successful")
 
             return self.async_create_entry(
                 title=title,
